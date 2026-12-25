@@ -738,7 +738,7 @@ body[data-mode="learn"] .stage.page .jt-tbl th{top:46px}
         <tr><td></td><td class="num mut">Yr 1</td><td class="num mut">Yr 2</td><td class="num mut">Yr 3</td><td class="num mut">Yr 4</td><td class="num mut">Yr 5</td></tr>
         <tr><td class="mut">New accounts added</td><td class="num" data-o="on0">25</td><td class="num" data-o="on1">35</td><td class="num" data-o="on2">49</td><td class="num" data-o="on3">69</td><td class="num" data-o="on4">96</td></tr>
         <tr><td class="mut">Active accounts</td><td class="num" data-o="oaa0">25</td><td class="num" data-o="oaa1">58</td><td class="num" data-o="oaa2">101</td><td class="num" data-o="oaa3">160</td><td class="num" data-o="oaa4">240</td></tr>
-        <tr class="tot"><td>Annual revenue</td><td class="num" data-o="orv0">$338k</td><td class="num" data-o="orv1">$861k</td><td class="num" data-o="orv2">$1.6M</td><td class="num" data-o="orv3">$2.9M</td><td class="num" data-o="orv4">$4.7M</td></tr>
+        <tr class="tot"><td>Annual revenue</td><td class="num" data-o="orv0">$338k</td><td class="num" data-o="orv1">$807k</td><td class="num" data-o="orv2">$1.5M</td><td class="num" data-o="orv3">$2.4M</td><td class="num" data-o="orv4">$3.6M</td></tr>
         <tr><td class="mut">% of all firms</td><td class="num" data-o="opy0">0.20%</td><td class="num" data-o="opy1">0.47%</td><td class="num" data-o="opy2">0.81%</td><td class="num" data-o="opy3">1.29%</td><td class="num" data-o="opy4">1.93%</td></tr>
       </table>
       <p style="font-size:15.5px;color:#a9a49b;margin:12px 0 0">Just <b style="color:var(--hv)" data-o="o74">≈ 74</b> accounts reaches $1M — market share is the <b style="color:var(--hv)">sanity-check output</b>, not an input.</p>
@@ -2911,7 +2911,7 @@ window.DECK = [
     know: [
       "Framing SAM: 715 establishments with ≥20 employees (Census CBP 2023, verified) + 30% of 875 with 10–19 employees that have a dedicated estimator (A2) ≈ 978 accounts. Wall &amp; ceiling excluded for now — framers only.",
       "Annual contract value = 2.5 estimator seats × $450/seat/mo × 12 = $13.5k (A5, A6). Anchored between horizontal AI ($299–$349/mo) and framing-native LumberJack Pro ($500/seat/mo) — pricing ladder on the ⓘ next to the price input.",
-      "5-year outlook: year-1 new accounts × (1 + sales-growth rate)^yr added each year; active accounts carry 90% retention; revenue grows with seat expansion. Base: 25 → 35 → 49 → 69 → 96 new logos, $0.3M → $4.7M revenue. Every driver is an input the room can challenge.",
+      "5-year outlook: year-1 new accounts × (1 + sales-growth rate)^yr added each year; active accounts carry 90% retention; revenue = prior-year revenue × retention × (1 + expansion) + new accounts × ACV — expansion compounds only on retained accounts, never on day-one logos. Base: 25 → 35 → 49 → 69 → 96 new logos, $0.3M → $3.6M revenue. Every driver is an input the room can challenge.",
       "ROI: hours saved (A8 × A9 × A10) × loaded cost (A11) ÷ seat price. Inference cost per takeoff (A14 ≈ $8) keeps gross margin well above 70%.",
       "Establishments ≠ companies; multi-location firms reduce account counts slightly — offset by excluding GCs and exterior CFS subs entirely."
     ],
@@ -3526,11 +3526,12 @@ window.DECK = [
     set("tm1", "≈ " + n1.toLocaleString());
     set("tm2", "≈ " + n2.toLocaleString());
     set("tpop", totalPop && n2 ? (n2 / totalPop * 100).toFixed(1) : "—");
-    var active = 0;
+    var active = 0, revPrev = 0;
     for (var y = 0; y < 5; y++) {
       var added = Math.round(v.newlogos * Math.pow(1 + v.sales / 100, y));
       active = Math.round(active * v.ret / 100 + added);
-      var rev = active * acv * Math.pow(1 + v.exp / 100, y);
+      var rev = revPrev * v.ret / 100 * (1 + v.exp / 100) + added * acv;
+      revPrev = rev;
       set("on" + y, added.toLocaleString());
       set("oaa" + y, active.toLocaleString());
       set("orv" + y, money(rev));
