@@ -423,6 +423,8 @@ body.reader .slide .grid.g2,body.reader .slide .grid.g3,body.reader .slide .grid
 body.reader .slide [style*="width:"]{max-width:100%}
 body.reader .slide .wf-scroll,body.reader .slide .jt-scroll{overflow-x:auto;overflow-y:visible;max-height:none;overscroll-behavior:auto;flex:none}
 body.reader .slide .body>table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.reader .slide .card.ink{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.reader .slide .card.ink table.calc{min-width:560px}
 body.reader .slide .body>table>tbody,body.reader .slide .body>table>thead{display:table;width:100%;min-width:640px}
 body.reader .slide .body>table tr>*:first-child{position:sticky;left:0;background:var(--pearl);z-index:1}
 body.reader .rotate-hint{display:none}
@@ -3468,8 +3470,8 @@ window.DECK = [
     return (st.clientWidth <= 720 && st.clientHeight > st.clientWidth) || st.clientHeight <= 560;
   }
   function phoneView() {
-    var st = $("#stage");
-    return !!st && st.clientHeight <= 560 && document.body.getAttribute("data-mode") === "present";
+    if (document.body.getAttribute("data-mode") !== "present") return false;
+    return !!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
   }
   function renderSlide() {
     var sl = DECK[state.i];
