@@ -424,9 +424,11 @@ body.reader .slide [style*="width:"]{max-width:100%}
 body.reader .slide .wf-scroll,body.reader .slide .jt-scroll{overflow-x:auto;overflow-y:visible;max-height:none;overscroll-behavior:auto;flex:none}
 body.reader .slide .body>table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 body.reader .slide .card.ink{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.reader .slide .calc-inputs{width:100%;padding:10px 14px}
+body.reader .slide .calc-inputs.closed{width:100%}
+body.reader .slide .calc-inputs.closed .ci-head{flex-direction:row;align-items:center;margin-bottom:0}
 body.reader .slide .card.ink table.calc{min-width:560px}
 body.reader .slide .body>table>tbody,body.reader .slide .body>table>thead{display:table;width:100%;min-width:640px}
-body.reader .slide .body>table tr>*:first-child{position:sticky;left:0;background:var(--pearl);z-index:1}
 body.reader .rotate-hint{display:none}
 body.reader .progress{display:none}
 .fmenu>summary{display:none}
@@ -3564,7 +3566,9 @@ window.DECK = [
       $("#price-pop-x").addEventListener("click", function () { pp.hidden = true; });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") pp.hidden = true; });
     }
+    if (readerMode()) box.classList.add("closed");
     var btn = $("#calc-collapse");
+    btn.textContent = box.classList.contains("closed") ? "\u203a inputs" : "\u2039 collapse";
     btn.addEventListener("click", function () {
       box.classList.toggle("closed");
       btn.textContent = box.classList.contains("closed") ? "\u203a inputs" : "\u2039 collapse";
