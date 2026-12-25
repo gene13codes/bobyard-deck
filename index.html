@@ -425,7 +425,7 @@ body.reader .slide .wf-scroll,body.reader .slide .jt-scroll{overflow-x:auto;over
 body.reader .slide .body>table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 body.reader .slide .card.ink{overflow-x:auto;-webkit-overflow-scrolling:touch}
 body.reader .slide .calc-inputs{width:100%;padding:10px 14px}
-body.reader .slide .calc-inputs.closed{width:100%}
+body.reader .slide .calc-inputs.closed{width:100%;cursor:pointer}
 body.reader .slide .calc-inputs.closed .ci-head{flex-direction:row;align-items:center;margin-bottom:0}
 body.reader .slide .card.ink table.calc{min-width:560px}
 body.reader .slide .body>table>tbody,body.reader .slide .body>table>thead{display:table;width:100%;min-width:640px}
@@ -3567,6 +3567,12 @@ window.DECK = [
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") pp.hidden = true; });
     }
     if (readerMode()) box.classList.add("closed");
+    box.addEventListener("click", function (e) {
+      if (box.classList.contains("closed") && !(e.target.closest && e.target.closest("button,a,input"))) {
+        box.classList.remove("closed");
+        var b = $("#calc-collapse"); if (b) b.textContent = "\u2039 collapse";
+      }
+    });
     var btn = $("#calc-collapse");
     btn.textContent = box.classList.contains("closed") ? "\u203a inputs" : "\u2039 collapse";
     btn.addEventListener("click", function () {
